@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Birthday Invitation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Poppins:wght@300;400;600;700&family=Montserrat:wght@400;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --anak-primary: #FF6B6B;
+            --anak-secondary: #4ECDC4;
+            --anak-accent: #FFD93D;
+            --remaja-primary: #8A2BE2;
+            --remaja-secondary: #FF69B4;
+            --remaja-accent: #1E90FF;
+            --dewasa-primary: #2C3E50;
+            --dewasa-secondary: #7F8C8D;
+            --dewasa-accent: #BDC3C7;
+            --kejutan-primary: #FF416C;
+            --kejutan-secondary: #FF4B2B;
+            --kejutan-accent: #FFD700;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .floating-elements {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            font-size: 2rem;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* HEADER SECTION */
+        .main-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #FF6B6B, #4ECDC4, #FFD93D, #6BCF7F);
+            border-radius: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .main-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="1" stroke-opacity="0.2"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .main-title {
+            font-family: 'Bubblegum Sans', cursive;
+            font-size: 4.5rem;
+            color: white;
+            text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: white;
+            font-weight: 600;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        /* CATEGORY SELECTOR */
+        .category-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .category-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            z-index: 2;
+        }
+        
+        .category-card.anak::before { background: var(--anak-primary); }
+        .category-card.remaja::before { background: var(--remaja-primary); }
+        .category-card.dewasa::before { background: var(--dewasa-primary); }
+        .category-card.kejutan::before { background: var(--kejutan-primary); }
+        
+        .category-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-card.active {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        .category-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .category-card.anak .category-icon { color: var(--anak-primary); }
+        .category-card.remaja .category-icon { color: var(--remaja-primary); }
+        .category-card.dewasa .category-icon { color: var(--dewasa-primary); }
+        .category-card.kejutan .category-icon { color: var(--kejutan-primary); }
+        
+        .category-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .category-desc {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        /* INVITATION CONTAINER */
+        .invitation-container {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            margin-bottom: 50px;
+            min-height: 700px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .invitation-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            opacity: 0.05;
+            z-index: 0;
+        }
+        
+        /* INVITATION CONTENT STYLING */
+        .invitation-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .invitation-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 3px dashed;
+        }
+        
+        .invitation-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        
+        .invitation-subtitle {
+            font-size: 1.3rem;
+            font-weight: 600;
+            opacity: 0.8;
+        }
+        
+        /* CHARACTERS FOR KIDS */
+        .character-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .character {
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .character:hover {
+            transform: translateY(-10px) scale(1.1);
+        }
+        
+        .character-icon {
+            font-size: 5rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .character-name {
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+        
+        /* MUSIC PLAYER */
+        .music-player {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 30px 0;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .music-info {
+            flex: 1;
+        }
+        
+        .music-title {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .music-controls {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .music-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: #4ECDC4;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .music-btn.stop {
+            background: #FF6B6B;
+        }
+        
+        .progress-container {
+            flex: 2;
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: #4ECDC4;
+            width: 30%;
+        }
+        
+        /* HOBBY SECTION FOR TEENS */
+        .hobby-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .hobby-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .hobby-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .hobby-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .hobby-title {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        /* SURPRISE FEATURES */
+        .secret-section {
+            background: linear-gradient(135deg, rgba(255, 65, 108, 0.1), rgba(255, 75, 43, 0.1));
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            border-left: 5px solid var(--kejutan-primary);
+        }
+        
+        .code-input-container {
+            display: flex;
+            gap: 15px;
+            margin: 25px 0;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .code-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid var(--kejutan-primary);
+            border-radius: 10px;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            text-align: center;
+            font-family: monospace;
+            min-width: 250px;
+        }
+        
+        .code-btn {
+            padding: 15px 30px;
+            background: var(--kejutan-primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .code-btn:hover {
+            background: var(--kejutan-secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 65, 108, 0.3);
+        }
+        
+        .countdown-container {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .countdown-title {
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            min-width: 100px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--kejutan-primary);
+            display: block;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        /* DETAILS GRID */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .detail-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .detail-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .detail-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .detail-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        /* ACTION BUTTONS */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            padding: 18px 35px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            min-width: 200px;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .action-btn:active {
+            transform: translateY(-2px);
+        }
+        
+        .rsvp-btn {
+            background: linear-gradient(135deg, #6BCF7F, #4CAF50);
+            color: white;
+        }
+        
+        .gift-btn {
+            background: linear-gradient(135deg, #FFD93D, #FF9800);
+            color: #333;
+        }
+        
+        .map-btn {
+            background: linear-gradient(135deg, #4D96FF, #1E88E5);
+            color: white;
+        }
+        
+        .share-btn {
+            background: linear-gradient(135deg, #8A2BE2, #7B1FA2);
+            color: white;
+        }
+        
+        /* FOOTER */
+        .main-footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 1rem;
+            border-top: 1px solid #eee;
+            margin-top: 50px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+        }
+        
+        .footer-text {
+            margin-bottom: 15px;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #666;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px);
+            color: white;
+        }
+        
+        .social-icon.whatsapp:hover { background: #25D366; }
+        .social-icon.instagram:hover { background: #E4405F; }
+        .social-icon.facebook:hover { background: #1877F2; }
+        .social-icon.twitter:hover { background: #1DA1F2; }
+        
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1024px) {
+            .main-title { font-size: 3.5rem; }
+            .invitation-title { font-size: 3.2rem; }
+        }
+        
+        @media (max-width: 768px) {
+            .main-title { font-size: 2.8rem; }
+            .invitation-title { font-size: 2.8rem; }
+            .category-selector { grid-template-columns: 1fr; }
+            .details-grid { grid-template-columns: 1fr; }
+            .action-buttons { flex-direction: column; align-items: center; }
+            .action-btn { width: 100%; max-width: 300px; }
+            .invitation-container { padding: 25px; }
+            .code-input-container { flex-direction: column; }
+            .code-input { width: 100%; }
+        }
+        
+        @media (max-width: 480px) {
+            .main-title { font-size: 2.2rem; }
+            .invitation-title { font-size: 2.2rem; }
+            .container { padding: 15px; }
+        }
+        
+        /* UTILITY CLASSES */
+        .hidden {
+            display: none !important;
+        }
+        
+        .animate-pop {
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            opacity: 0;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        
+        /* THEME BACKGROUNDS */
+        .theme-anak {
+            background: linear-gradient(135deg, #FFEAA7, #fab1a0, #74b9ff);
+        }
+        
+        .theme-remaja {
+            background: linear-gradient(135deg, #a29bfe, #fd79a8, #81ecec);
+        }
+        
+        .theme-dewasa {
+            background: linear-gradient(135deg, #dfe6e9, #b2bec3, #636e72);
+        }
+        
+        .theme-kejutan {
+            background: linear-gradient(135deg, #ff7675, #fd79a8, #a29bfe);
+        }
+        
+        /* FORM STYLES */
+        .rsvp-form {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+        
+        .form-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: #4ECDC4;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.2);
+        }
+        
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .form-submit {
+            flex: 1;
+            padding: 15px;
+            background: #4ECDC4;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .form-cancel {
+            flex: 1;
+            padding: 15px;
+            background: #FF6B6B;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="floating-elements" id="floatingElements"></div>
+    
+    <div class="container">
+        <!-- MAIN HEADER -->
+        <header class="main-header">
+            <h1 class="main-title animate__animated animate__bounceIn">🎂 Ultimate Birthday Invitation 🎉</h1>
+            <p class="subtitle">Pilih tema undangan yang sesuai dengan kepribadian Anda!</p>
+            <div class="countdown-container" id="globalCountdown" style="background: rgba(255,255,255,0.2); max-width: 600px; margin: 20px auto;">
+                <div class="countdown-title">Pesta Dimulai Dalam:</div>
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="countdownDays">14</span>
+                        <span class="countdown-label">Hari</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="countdownHours">06</span>
+                        <span class="countdown-label">Jam</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="countdownMinutes">30</span>
+                        <span class="countdown-label">Menit</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="countdownSeconds">45</span>
+                        <span class="countdown-label">Detik</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- CATEGORY SELECTOR -->
+        <div class="category-selector">
+            <div class="category-card anak active" data-category="anak">
+                <i class="fas fa-birthday-cake category-icon"></i>
+                <h3 class="category-title">Ulang Tahun Anak</h3>
+                <p class="category-desc">Warna-warni cerah, karakter kartun favorit, musik ceria, dan permainan seru!</p>
+                <div class="category-tags" style="margin-top: 15px;">
+                    <span style="background: #FF6B6B; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; margin: 0 3px;">🎈 Colorful</span>
+                    <span style="background: #4ECDC4; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; margin: 0 3px;">🦸 Superhero</span>
+                    <span style="background: #FFD93D; color: #333; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; margin: 0 3px;">👸 Princess</span>
+                </div>
+            </div>
+            
+            <div class="category-card remaja" data-category="remaja">
+                <i class="fas fa-music category-icon"></i>
+                <h3 class="category-title">Remaja/Young Adult</h3>
+                <p class="category-desc">Desain trendy & aesthetic, sesuai hobi (musik, game, olahraga), cocok untuk vibe kekinian!</p>
+                <div class="category-tags" style="margin-top: 15px;">
+                    <span style="background: #8A2BE2; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; margin: 0 3px;">🎵 Musik</span>
+                    <span style="background: #FF69B4; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; margin: 0 3px;">🎮 Game</span>
+                    <span style="background: #1E90FF; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; margin: 0 3px;">⚽ Olahraga</span>
+                </div>
+            </div>
+            
+            <div class="category-card dewasa" data-category="dewasa">
+                <i class="fas fa-glass-cheers category-icon"></i>
+                <h3 class="category-title">Ulang Tahun Dewasa</h3>
+                <p class="category-desc">Elegant & sederhana, cocok untuk dinner party atau gathering bersama kolega dan keluarga.</p>
+                <div class="category-tags" style="margin-top: 15px;">
+                    <span style="background: #2C3E50; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; margin: 0 3px;">🍷 Elegant</span>
+                    <span style="background: #7F8C8D; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; margin: 0 3px;">🍽️ Dinner</span>
+                    <span style="background: #BDC3C7; color: #333; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; margin: 0 3px;">🤵 Formal</span>
+                </div>
+            </div>
+            
+            <div class="category-card kejutan" data-category="kejutan">
+                <i class="fas fa-surprise category-icon"></i>
+                <h3 class="category-title">Ulang Tahun Kejutan</h3>
+                <p class="category-desc">Pesta kejutan dengan pengingat rahasia, kode akses lokasi, dan countdown khusus!</p>
+                <div class="category-tags" style="margin-top: 15px;">
+                    <span style="background: #FF416C; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; margin: 0 3px;">🤫 Rahasia</span>
+                    <span style="background: #FF4B2B; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; margin: 0 3px;">🔐 Kode Akses</span>
+                    <span style="background: #FFD700; color: #333; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; margin: 0 3px;">🎁 Kejutan</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- INVITATION CONTAINER -->
+        <main>
+            <!-- ANAK -->
+            <div id="invitation-anak" class="invitation-container theme-anak animate-pop">
+                <div class="invitation-content">
+                    <div class="invitation-header" style="border-color: var(--anak-primary);">
+                        <h2 class="invitation-title">🎈 Pesta Ultah Kevin yang Super Seru! 🎈</h2>
+                        <p class="invitation-subtitle" style="color: var(--anak-primary);">Ayo bergabung dengan petualangan superhero & princess!</p>
+                    </div>
+                    
+                    <div class="character-container">
+                        <div class="character">
+                            <i class="fas fa-mask superhero hero-icon" style="color: #FF6B6B; font-size: 4.5rem;"></i>
+                            <div class="character-name" style="background: #FF6B6B; color: white;">Superhero</div>
+                        </div>
+                        <div class="character">
+                            <i class="fas fa-crown princess-icon" style="color: #FF69B4; font-size: 4.5rem;"></i>
+                            <div class="character-name" style="background: #FF69B4; color: white;">Princess</div>
+                        </div>
+                        <div class="character">
+                            <i class="fas fa-robot robot-icon" style="color: #4ECDC4; font-size: 4.5rem;"></i>
+                            <div class="character-name" style="background: #4ECDC4; color: white;">Robot</div>
+                        </div>
+                        <div class="character">
+                            <i class="fas fa-dragon dragon-icon" style="color: #6BCF7F; font-size: 4.5rem;"></i>
+                            <div class="character-name" style="background: #6BCF7F; color: white;">Naga</div>
+                        </div>
+                    </div>
+                    
+                    <div class="music-player">
+                        <div class="music-info">
+                            <div class="music-title">Happy Birthday Super Mix</div>
+                            <div class="music-artist">Lagu ceria untuk pesta ultah!</div>
+                        </div>
+                        <div class="music-controls">
+                            <button class="music-btn" id="playMusic">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button class="music-btn stop" id="stopMusic">
+                                <i class="fas fa-stop"></i>
+                            </button>
+                            <button class="music-btn" id="nextMusic">
+                                <i class="fas fa-forward"></i>
+                            </button>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="musicProgress"></div>
+                        </div>
+                        <div style="font-size: 0.9rem; color: #666;">Volume: <input type="range" id="volumeControl" min="0" max="100" value="50" style="vertical-align: middle;"></div>
+                    </div>
+                    
+                    <div class="details-grid">
+                        <div class="detail-card">
+                            <i class="fas fa-calendar-alt detail-icon" style="color: var(--anak-primary);"></i>
+                            <div class="detail-title">Tanggal</div>
+                            <div>Sabtu, 15 Juni 2024</div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fas fa-clock detail-icon" style="color: var(--anak-secondary);"></i>
+                            <div class="detail-title">Waktu</div>
+                            <div>14:00 - 17:00 WIB</div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fas fa-map-marker-alt detail-icon" style="color: var(--anak-accent);"></i>
+                            <div class="detail-title">Tempat</div>
+                            <div>Rumah Kevin<br>Jl. Bahagia No. 123</div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fas fa-birthday-cake detail-icon" style="color: #FF6B6B;"></i>
+                            <div class="detail-title">Tema Kostum</div>
+                            <div>Superhero & Princess</div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin: 30px 0; padding: 20px; background: rgba(255, 255, 255, 0.7); border-radius: 15px;">
+                        <h3 style="color: var(--anak-primary); margin-bottom: 15px;">🎁 Hadiah yang Diinginkan:</h3>
+                        <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                            <span style="background: var(--anak-primary); color: white; padding: 8px 15px; border-radius: 20px;">Lego</span>
+                            <span style="background: var(--anak-secondary); color: white; padding: 8px 15px; border-radius: 20px;">Action Figure</span>
+                            <span style="background: var(--anak-accent); color: #333; padding: 8px 15px; border-radius: 20px;">Buku Cerita</span>
+                            <span style="background: #6BCF7F; color: white; padding: 8px 15px; border-radius: 20px;">Mainan Edukasi</span>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="action-btn rsvp-btn" data-category="anak">
+                            <i class="fas fa-check-circle"></i> Konfirmasi Kehadiran
+                        </button>
+                        <button class="action-btn gift-btn" id="showGiftIdeas">
+                            <i class="fas fa-gift"></i> Ide Hadiah
+                        </button>
+                        <button class="action-btn map-btn">
+                            <i class="fas fa-map-marked-alt"></i> Lihat Peta
+                        </button>
+                        <button class="action-btn share-btn">
+                            <i class="fas fa-share-alt"></i> Bagikan
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- REMAJA -->
+            <div id="invitation-remaja" class="invitation-container theme-remaja hidden">
+                <div class="invitation-content">
+                    <div class="invitation-header" style="border-color: var(--remaja-primary);">
+                        <h2 class="invitation-title">✨ Rachel's 17th Birthday Bash ✨</h2>
+                        <p class="invitation-subtitle" style="color: var(--remaja-primary);">Aesthetic vibes only! Dresscode: Streetwear / sesuai hobi</p>
+                    </div>
+                    
+                    <div class="hobby-section">
+                        <div class="hobby-card" style="border-color: var(--remaja-primary);">
+                            <i class="fas fa-guitar hobby-icon" style="color: var(--remaja-primary);"></i>
+                            <div class="hobby-title">Music Session</div>
+                            <p>Live acoustic performance & playlist kolaborasi</p>
+                        </div>
+                        <div class="hobby-card" style="border-color: var(--remaja-secondary);">
+                            <i class="fas fa-gamepad hobby-icon" style="color: var(--remaja-secondary);"></i>
+                            <div class="hobby-title">Gaming Zone</div>
+                            <p>Tournament FIFA & Mario Kart dengan hadiah</p>
+                        </div>
+                        <div class="hobby-card" style="border-color: var(--remaja-accent);">
+                            <i class="fas fa-basketball-ball hobby-icon" style="color: var(--remaja-accent);"></i>
+                            <div class="hobby-title">Sports Corner</div>
+                            <p>Mini basketball challenge & hadiah merchandise</p>
+                        </div>
+                        <div class="hobby-card" style="border-color: #8A2BE2;">
+                            <i class="fas fa-camera hobby-icon" style="color: #8A2BE2;"></i>
+                            <div class="hobby-title">Photo Booth</div>
+                            <p>Aesthetic backdrop dengan properti foto keren</p>
+                        </div>
+                    </div>
+                    
+                    <div class="details-grid">
+                        <div class="detail-card">
+                            <i class="fas fa-calendar-alt detail-icon" style="color: var(--remaja-primary);"></i>
+                            <div class="detail-title">Tanggal</div>
+                            <div>Jumat, 21 Juni 2024</div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fas fa-clock detail-icon" style="color: var(--remaja-secondary);"></i>
+                            <div class="detail-title">Waktu</div>
+                            <div>18:00 - 22:00 WIB</div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fas fa-map-marker-alt detail-icon" style="color: var(--remaja-accent);"></i>
+                            <div class="detail-title">Tempat</div>
+                            <div>Rooftop Cafe<br>Jl. Trendy No. 456</div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fas fa-palette detail-icon" style="color: #8A2BE2;"></i>
+                            <div class="detail-title">Dresscode</div>
+                            <div>Streetwear aesthetic / sesuai hobi</div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin: 40px 0; padding: 25px; background: rgba(255, 255, 255, 0.8); border-radius: 15px;">
+                        <h3 style="color: var(--remaja-primary); margin-bottom: 15px;">🎵 Playlist Spesial Ultah Rachel</h3>
+                        <div style="display: flex; overflow-x: auto; gap: 15px; padding: 10px; justify-content: center;">
+                            <div style="min-width: 150px; text-align: center;">
+                                <div style="font-size: 2rem;">🎶</div>
+                                <div style="font-weight: 600;">Pop Hits 2024</div>
+                            </div>
+                            <div style="min-width: 150px; text-align: center;">
+                                <div style="font-size: 2rem;">🎸</div>
+                                <div style="font-weight: 600;">Indie Vibes</div>
+                            </div>
+                            <div style="min-width: 150px; text-align: center;">
+                                <div style="font-size: 2rem;">🎹</div>
+                                <div style="font-weight: 600;">K-Pop Selection</div>
+                            </div>
+                            <div style="min-width: 150px; text-align: center;">
+                                <div style="font-size: 2rem;">🎤</div>
+                                <div style="font-weight: 600;">Throwback 2010s</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="action-btn rsvp-btn" data-category="remaja">
+                            <i class="fas fa-check-circle"></i> RSVP Sekarang
+                        </button>
+                        <button class="action-btn gift-btn">
+                            <i class="fas fa-music"></i> Tambah ke Playlist
+                        </button>
+                        <button class="action-btn map-btn">
+                            <i class="fas fa-map-marked-alt"></i> Lokasi Acara
+                        </button>
+                        <button class="action-btn share-btn">
+                            <i class="fab fa-instagram"></i> Share di IG
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DEWASA -->
+            <div id="invitation-dewasa" class="invitation-container theme-dewasa hidden">
+                <div class="invitation-content">
+                    <div class="invitation-header" style="border-color: var(--dewasa-primary);">
+                        <h2 class="invitation-title">🥂 Andi's 40th Birthday Dinner 🥂</h2>
+                        <p class="invitation-subtitle" style="color: var(--dewasa-primary);">An elegant evening of fine dining and meaningful conversations</p>
+                    </div>
+                    
+                    <div style="text-align: center; margin: 30px 0;">
+                        <div class="dinner-icon" style="font-size: 4rem; color: var(--dewasa-primary);">
+                            <i class="fas fa-wine-glass-alt"></i>
+                            <i class="fas fa-utensils" style="margin: 0 20px;"></i>
+                            <i class="fas fa-glass-cheers"></i>
+                        </div>
+                        <p style="max-width: 800px; margin: 20px auto; font-style: italic; color: #555;">
+                            "Dengan penuh syukur, kami mengundang Anda untuk berbagi kebahagiaan dalam merayakan ulang tahun ke-40 bersama keluarga dan sahabat terkasih."
+                        </p>
+                    </div>
+                    
+                    <div class="details-grid">
+                        <div class="detail-card">
+                            <i class="fas fa-calendar-alt detail-icon" style="color: var(--dewasa-primary);"></i>
+                            <div class="detail-title">Tanggal</div>
+                            <div>Sabtu, 22 Juni 2024</div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fas fa-clock detail-icon" style="color: var(--dewasa-secondary);"></i>
+                            <div class="detail-title">Waktu</div>
+                            <div>19:00 - 22:00 WIB</div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fas fa-map-marker-alt detail-icon" style="color: var(--dewasa-accent);"></i>
+                            <div class="detail-title">Venue</div>
+                            <div>Restoran Elegant<br>Jl. Tenang No. 789</div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fas fa-tshirt detail-icon" style="color: var(--dewasa-primary);"></i>
+                            <div class="detail-title">Dress Code</div>
+                            <div>Smart Casual / Formal</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: center; margin: 40px 0; gap: 30px; flex-wrap: wrap;">
+                        <div style="text-align: center; max-width: 250px;">
+                            <div style="font-size: 2.5rem; color: var(--dewasa-primary); margin-bottom: 10px;">🍴</div>
+                            <h4 style="color: var(--dewasa-primary); margin-bottom: 10px;">Menu Malam Ini</h4>
+                            <p>3-Course Dinner dengan pilihan menu vegetarian</p>
+                        </div>
+                        <div style="text-align: center; max-width: 250px;">
+                            <div style="font-size: 2.5rem; color: var(--dewasa-secondary); margin-bottom: 10px;">🎻</div>
+                            <h4 style="color: var(--dewasa-secondary); margin-bottom: 10px;">Hiburan</h4>
+                            <p>Live acoustic jazz performance</p>
+                        </div>
+                        <div style="text-align: center; max-width: 250px;">
+                            <div style="font-size: 2.5rem; color: var(--dewasa-accent); margin-bottom: 10px;">📸</div>
+                            <h4 style="color: var(--dewasa-accent); margin-bottom: 10px;">Kenang-kenangan</h4>
+                            <p>Professional photographer akan mengabadikan momen</p>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="action-btn rsvp-btn" data-category="dewasa">
+                            <i class="fas fa-check-circle"></i> Konfirmasi Kehadiran
+                        </button>
+                        <button class="action-btn gift-btn">
+                            <i class="fas fa-wine-bottle"></i> Bawa Wine
+                        </button>
+                        <button class="action-btn map-btn">
+                            <i class="fas fa-map-marked-alt"></i> Peta Lokasi
+                        </button>
+                        <button class="action-btn share-btn">
+                            <i class="fas fa-envelope"></i> Undang Teman
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- KEJUTAN -->
+            <div id="invitation-kejutan" class="invitation-container theme-kejutan hidden">
+                <div class="invitation-content">
+                    <div class="invitation-header" style="border-color: var(--kejutan-primary);">
+                        <h2 class="invitation-title">🤫 SURPRISE PARTY untuk Sinta! 🤫</h2>
+                        <p class="invitation-subtitle" style="color: var(--kejutan-primary);">TOP SECRET - Jangan bocorkan informasi ini!</p>
+                    </div>
+                    
+                    <div class="secret-section">
+                        <h3 style="color: var(--kejutan-primary); margin-bottom: 15px;"><i class="fas fa-exclamation-triangle"></i> PERINGATAN PENTING:</h3>
+                        <p>Ini adalah pesta kejutan untuk Sinta! Dia TIDAK BOLEH TAHU tentang pesta ini. Harap simpan informasi ini dengan aman dan jangan posting di media sosial apapun sebelum pesta dimulai.</p>
+                        
+                        <div class="reminder-box" style="margin: 20px 0; padding: 15px; background: rgba(255, 255, 255, 0.2); border-radius: 10px;">
+                            <h4 style="color: white; margin-bottom: 10px;"><i class="fas fa-bell"></i> Pengingat Rahasia:</h4>
+                            <p><strong>Acara mulai:</strong> 18:00 WIB</p>
+                            <p><strong>Kedatangan tamu:</strong> 17:30 WIB (untuk persiapan kejutan!)</p>
+                            <p><strong>Parkir:</strong> Area belakang venue agar mobil tidak terlihat</p>
+                            <p><strong>Masuk:</strong> Gunakan pintu samping, bukan pintu utama</p>
+                        </div>
+                        
+                        <h4 style="color: white; margin: 20px 0 10px;"><i class="fas fa-key"></i> Kode Akses Lokasi Rahasia:</h4>
+                        <p>Untuk keamanan, detail lokasi yang sebenarnya hanya dapat diakses dengan kode rahasia. Kode ini telah diberikan via WhatsApp pribadi.</p>
+                        
+                        <div class="code-input-container">
+                            <input type="text" class="code-input" id="secretCodeInput" placeholder="Masukkan kode akses 10 digit">
+                            <button class="code-btn" id="verifyCodeBtn">
+                                <i class="fas fa-unlock"></i> Verifikasi Kode
+                            </button>
+                        </div>
+                        
+                        <div id="locationInfo" style="display: none; margin-top: 25px; padding: 20px; background: rgba(255, 255, 255, 0.9); border-radius: 10px;">
+                            <h4 style="color: var(--kejutan-primary); margin-bottom: 15px;">✅ Kode Benar! Lokasi Rahasia Terbuka:</h4>
+                            <p><strong>Venue:</strong> Secret Garden Cafe (masuk dari pintu belakang)</p>
+                            <p><strong>Alamat:</strong> Jl. Kejutan No. 999, Blok A, Lantai 2</p>
+                            <p><strong>Kontak Koordinator:</strong> Rani - 0812-XXXX-XXXX (WA Only)</p>
+                            <p><strong>Password pintu:</strong> "SURPRISE-SINTA" (ucapkan ke security)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="countdown-container">
+                        <div class="countdown-title">⏰ Hitung Mundur Pesta Kejutan:</div>
+                        <div class="countdown">
+                            <div class="countdown-item">
+                                <span class="countdown-number" id="surpriseDays">14</span>
+                                <span class="countdown-label">Hari</span>
+                            </div>
+                            <div class="countdown-item">
+                                <span class="countdown-number" id="surpriseHours">06</span>
+                                <span class="countdown-label">Jam</span>
+                            </div>
+                            <div class="countdown-item">
+                                <span class="countdown-number" id="surpriseMinutes">30</span>
+                                <span class="countdown-label">Menit</span>
+                            </div>
+                            <div class="countdown-item">
+                                <span class="countdown-number" id="surpriseSeconds">45</span>
+                                <span class="countdown-label">Detik</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="details-grid">
+                        <div class="detail-card">
+                            <i class="fas fa-calendar-alt detail-icon" style="color: var(--kejutan-primary);"></i>
+                            <div class="detail-title">Tanggal</div>
+                            <div>Minggu, 23 Juni 2024</div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fas fa-clock detail-icon" style="color: var(--kejutan-secondary);"></i>
+                            <div class="detail-title">Waktu Tamu</div>
+                            <div>17:30 WIB (untuk kejutan)</div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fas fa-user-secret detail-icon" style="color: var(--kejutan-accent);"></i>
+                            <div class="detail-title">Koordinator</div>
+                            <div>Rani: 0812-XXXX-XXXX</div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fas fa-gift detail-icon" style="color: #FFD700;"></i>
+                            <div class="detail-title">Bawa</div>
+                            <div>Hadiah kecil & energi untuk "SURPRISE!"</div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="action-btn rsvp-btn" data-category="kejutan" id="secretRSVP">
+                            <i class="fas fa-user-secret"></i> Konfirmasi & Janji Tutup Mulut
+                        </button>
+                        <button class="action-btn map-btn" id="secretMapBtn" style="display: none;">
+                            <i class="fas fa-map-marked-alt"></i> Lokasi Rahasia
+                        </button>
+                        <button class="action-btn gift-btn">
+                            <i class="fas fa-gift"></i> Ide Hadiah Kejutan
+                        </button>
+                        <button class="action-btn share-btn" style="background: linear-gradient(135deg, #25D366, #128C7E);" id="whatsappSecret">
+                            <i class="fab fa-whatsapp"></i> Chat Koordinator
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- RSVP FORM (HIDDEN INITIALLY) -->
+            <div class="rsvp-form" id="rsvpForm">
+                <h3 class="form-title" id="rsvpFormTitle">Konfirmasi Kehadiran</h3>
+                <div class="form-group">
+                    <label class="form-label" for="guestName">Nama Lengkap</label>
+                    <input type="text" class="form-input" id="guestName" placeholder="Masukkan nama lengkap Anda">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="guestEmail">Email</label>
+                    <input type="email" class="form-input" id="guestEmail" placeholder="email@contoh.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="guestPhone">Nomor Telepon</label>
+                    <input type="tel" class="form-input" id="guestPhone" placeholder="0812-3456-7890">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="guestCount">Jumlah Tamu</label>
+                    <input type="number" class="form-input" id="guestCount" min="1" max="10" value="1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="guestMessage">Pesan (opsional)</label>
+                    <textarea class="form-input" id="guestMessage" rows="3" placeholder="Tulis pesan atau permintaan khusus..."></textarea>
+                </div>
+                <div class="form-buttons">
+                    <button class="form-submit" id="submitRSVP">Kirim Konfirmasi</button>
+                    <button class="form-cancel" id="cancelRSVP">Batal</button>
+                </div>
+            </div>
+        </main>
+        
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            <p class="footer-text">© 2024 Ultimate Birthday Invitation - Semua hak cipta dilindungi.</p>
+            <p class="footer-text">Website ini dibuat dengan ❤️ untuk merayakan momen spesial Anda.</p>
+            
+            <div class="social-icons">
+                <a href="#" class="social-icon whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="#" class="social-icon instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social-icon facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-icon twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- AUDIO ELEMENTS -->
+    <audio id="birthdayMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-happy-day-583.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="cheerSound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-happy-crowd-laugh-464.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="surpriseSound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-game-jump-coin-216.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ==================== VARIABLES & INITIALIZATION ====================
+        const categoryCards = document.querySelectorAll('.category-card');
+        const invitations = document.querySelectorAll('.invitation-container');
+        const rsvpButtons = document.querySelectorAll('.rsvp-btn');
+        const rsvpForm = document.getElementById('rsvpForm');
+        const cancelRSVP = document.getElementById('cancelRSVP');
+        const submitRSVP = document.getElementById('submitRSVP');
+        const rsvpFormTitle = document.getElementById('rsvpFormTitle');
+        const birthdayMusic = document.getElementById('birthdayMusic');
+        const cheerSound = document.getElementById('cheerSound');
+        const surpriseSound = document.getElementById('surpriseSound');
+        const playMusicBtn = document.getElementById('playMusic');
+        const stopMusicBtn = document.getElementById('stopMusic');
+        const nextMusicBtn = document.getElementById('nextMusic');
+        const volumeControl = document.getElementById('volumeControl');
+        const musicProgress = document.getElementById('musicProgress');
+        const verifyCodeBtn = document.getElementById('verifyCodeBtn');
+        const secretCodeInput = document.getElementById('secretCodeInput');
+        const locationInfo = document.getElementById('locationInfo');
+        const secretMapBtn = document.getElementById('secretMapBtn');
+        const secretRSVP = document.getElementById('secretRSVP');
+        const whatsappSecret = document.getElementById('whatsappSecret');
+        const showGiftIdeas = document.getElementById('showGiftIdeas');
+        const floatingElements = document.getElementById('floatingElements');
+        
+        let currentCategory = 'anak';
+        let musicPlaying = false;
+        let musicProgressInterval;
+        let confettiInterval;
+        
+        // Countdown target date (June 15, 2024)
+        const countdownDate = new Date('June 15, 2024 14:00:00').getTime();
+        
+        // ==================== FLOATING ELEMENTS ====================
+        function createFloatingElements() {
+            const emojis = ['🎈', '🎂', '🎁', '🎉', '🥳', '✨', '🎊', '👑', '🦸', '🎮', '🎵', '⚽', '🍷', '🍰', '🎀'];
+            
+            for (let i = 0; i < 25; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                element.style.left = `${Math.random() * 100}%`;
+                element.style.top = `${Math.random() * 100}%`;
+                element.style.fontSize = `${Math.random() * 2 + 1}rem`;
+                element.style.animationDuration = `${Math.random() * 20 + 10}s`;
+                element.style.animationDelay = `${Math.random() * 5}s`;
+                floatingElements.appendChild(element);
+            }
+        }
+        
+        // ==================== CONFETTI EFFECT ====================
+        function createConfetti() {
+            const colors = ['#FF6B6B', '#4ECDC4', '#FFD93D', '#6BCF7F', '#8A2BE2', '#FF69B4', '#1E90FF'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.top = `${Math.random() * 100}%`;
+                confetti.style.width = `${Math.random() * 10 + 5}px`;
+                confetti.style.height = `${Math.random() * 10 + 5}px`;
+                confetti.style.opacity = '0.8';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                document.body.appendChild(confetti);
+                
+                // Animate confetti
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 0.8 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+        
+        // ==================== COUNTDOWN TIMER ====================
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            // Update global countdown
+            document.getElementById('countdownDays').textContent = days.toString().padStart(2, '0');
+            document.getElementById('countdownHours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('countdownMinutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('countdownSeconds').textContent = seconds.toString().padStart(2, '0');
+            
+            // Update surprise countdown
+            document.getElementById('surpriseDays').textContent = days.toString().padStart(2, '0');
+            document.getElementById('surpriseHours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('surpriseMinutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('surpriseSeconds').textContent = seconds.toString().padStart(2, '0');
+            
+            // If the countdown is over
+            if (distance < 0) {
+                clearInterval(countdownTimer);
+                document.querySelector('.countdown-container').innerHTML = "<h3>🎉 Pesta sudah dimulai! 🎉</h3>";
+            }
+        }
+        
+        // ==================== CATEGORY SWITCHING ====================
+        function switchCategory(category) {
+            currentCategory = category;
+            
+            // Update category cards
+            categoryCards.forEach(card => {
+                card.classList.remove('active');
+                if (card.dataset.category === category) {
+                    card.classList.add('active');
+                }
+            });
+            
+            // Update invitation display
+            invitations.forEach(inv => {
+                inv.classList.add('hidden');
+                inv.classList.remove('animate-pop');
+            });
+            
+            const activeInvitation = document.getElementById(`invitation-${category}`);
+            activeInvitation.classList.remove('hidden');
+            setTimeout(() => {
+                activeInvitation.classList.add('animate-pop');
+            }, 10);
+            
+            // Stop music when switching categories
+            if (musicPlaying) {
+                birthdayMusic.pause();
+                musicPlaying = false;
+                clearInterval(musicProgressInterval);
+                playMusicBtn.innerHTML = '<i class="fas fa-play"></i>';
+            }
+            
+            // Play appropriate sound
+            if (category === 'anak') {
+                cheerSound.currentTime = 0;
+                cheerSound.play().catch(e => console.log("Autoplay prevented"));
+            } else if (category === 'kejutan') {
+                surpriseSound.currentTime = 0;
+                surpriseSound.play().catch(e => console.log("Autoplay prevented"));
+            }
+            
+            // Update header gradient
+            const header = document.querySelector('.main-header');
+            switch(category) {
+                case 'anak':
+                    header.style.background = 'linear-gradient(135deg, #FF6B6B, #4ECDC4, #FFD93D, #6BCF7F)';
+                    break;
+                case 'remaja':
+                    header.style.background = 'linear-gradient(135deg, #8A2BE2, #FF69B4, #1E90FF)';
+                    break;
+                case 'dewasa':
+                    header.style.background = 'linear-gradient(135deg, #2C3E50, #7F8C8D, #BDC3C7)';
+                    break;
+                case 'kejutan':
+                    header.style.background = 'linear-gradient(135deg, #FF416C, #FF4B2B, #FFD700)';
+                    break;
+            }
+        }
+        
+        // ==================== MUSIC PLAYER ====================
+        function setupMusicPlayer() {
+            // Set initial volume
+            birthdayMusic.volume = volumeControl.value / 100;
+            
+            // Play button
+            playMusicBtn.addEventListener('click', () => {
+                if (musicPlaying) {
+                    birthdayMusic.pause();
+                    playMusicBtn.innerHTML = '<i class="fas fa-play"></i>';
+                    clearInterval(musicProgressInterval);
+                } else {
+                    birthdayMusic.play().then(() => {
+                        playMusicBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                        musicPlaying = true;
+                        
+                        // Update progress bar
+                        musicProgressInterval = setInterval(() => {
+                            const progress = (birthdayMusic.currentTime / birthdayMusic.duration) * 100 || 0;
+                            musicProgress.style.width = `${progress}%`;
+                        }, 100);
+                    }).catch(e => {
+                        console.log("Autoplay prevented. User interaction required.");
+                        alert("Klik tombol play sekali lagi untuk memutar musik.");
+                    });
+                }
+            });
+            
+            // Stop button
+            stopMusicBtn.addEventListener('click', () => {
+                birthdayMusic.pause();
+                birthdayMusic.currentTime = 0;
+                playMusicBtn.innerHTML = '<i class="fas fa-play"></i>';
+                musicPlaying = false;
+                clearInterval(musicProgressInterval);
+                musicProgress.style.width = '0%';
+            });
+            
+            // Next button (simulated)
+            nextMusicBtn.addEventListener('click', () => {
+                birthdayMusic.currentTime = Math.min(birthdayMusic.currentTime + 30, birthdayMusic.duration);
+                createConfetti();
+            });
+            
+            // Volume control
+            volumeControl.addEventListener('input', () => {
+                birthdayMusic.volume = volumeControl.value / 100;
+            });
+            
+            // Music ended event
+            birthdayMusic.addEventListener('ended', () => {
+                playMusicBtn.innerHTML = '<i class="fas fa-play"></i>';
+                musicPlaying = false;
+                clearInterval(musicProgressInterval);
+                musicProgress.style.width = '0%';
+            });
+        }
+        
+        // ==================== SURPRISE PARTY FEATURES ====================
+        function setupSurpriseFeatures() {
+            // Verify secret code
+            verifyCodeBtn.addEventListener('click', () => {
+                const code = secretCodeInput.value.trim();
+                if (code === 'SINTA-2024' || code === 'SURPRISE2024') {
+                    locationInfo.style.display = 'block';
+                    secretMapBtn.style.display = 'flex';
+                    verifyCodeBtn.innerHTML = '<i class="fas fa-check"></i> Kode Benar!';
+                    verifyCodeBtn.style.background = '#6BCF7F';
+                    
+                    // Create confetti
+                    createConfetti();
+                    
+                    // Play success sound
+                    surpriseSound.currentTime = 0;
+                    surpriseSound.play();
+                } else {
+                    alert('❌ Kode akses salah! Hubungi koordinator pesta untuk mendapatkan kode yang benar.');
+                    secretCodeInput.style.borderColor = '#FF6B6B';
+                    setTimeout(() => {
+                        secretCodeInput.style.borderColor = '#FF416C';
+                    }, 1000);
+                }
+            });
+            
+            // Enter key for code input
+            secretCodeInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    verifyCodeBtn.click();
+                }
+            });
+            
+            // Secret RSVP button
+            secretRSVP.addEventListener('click', () => {
+                const promise = confirm("Dengan mengklik OK, Anda berjanji:\n\n1. Tidak akan memberi tahu Sinta tentang pesta ini\n2. Akan datang tepat waktu (17:30)\n3. Tidak akan memposting di media sosial sebelum pesta\n\nApakah Anda setuju?");
+                
+                if (promise) {
+                    alert("✅ Janji diterima! Terima kasih telah menjaga rahasia ini.\n\nSilakan lanjutkan konfirmasi kehadiran.");
+                    showRSVPForm('kejutan');
+                }
+            });
+            
+            // WhatsApp coordinator button
+            whatsappSecret.addEventListener('click', () => {
+                const message = "Halo Rani, saya ingin konfirmasi kehadiran untuk pesta kejutan Sinta. Bisakah Anda beri tahu detail lebih lanjut?";
+                const url = `https://wa.me/6281234567890?text=${encodeURIComponent(message)}`;
+                window.open(url, '_blank');
+            });
+        }
+        
+        // ==================== RSVP FORM ====================
+        function showRSVPForm(category) {
+            const titles = {
+                'anak': 'Konfirmasi Kehadiran - Pesta Ultah Kevin',
+                'remaja': 'RSVP - Rachel\'s 17th Birthday Bash',
+                'dewasa': 'Konfirmasi Kehadiran - Andi\'s 40th Birthday Dinner',
+                'kejutan': 'Konfirmasi Rahasia - Surprise Party untuk Sinta'
+            };
+            
+            rsvpFormTitle.textContent = titles[category] || 'Konfirmasi Kehadiran';
+            rsvpForm.style.display = 'block';
+            rsvpForm.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function setupRSVPForm() {
+            // RSVP buttons
+            rsvpButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const category = btn.dataset.category || currentCategory;
+                    showRSVPForm(category);
+                });
+            });
+            
+            // Cancel RSVP
+            cancelRSVP.addEventListener('click', () => {
+                rsvpForm.style.display = 'none';
+            });
+            
+            // Submit RSVP
+            submitRSVP.addEventListener('click', () => {
+                const name = document.getElementById('guestName').value.trim();
+                const email = document.getElementById('guestEmail').value.trim();
+                const phone = document.getElementById('guestPhone').value.trim();
+                
+                if (!name || !email || !phone) {
+                    alert('Harap isi semua bidang yang wajib diisi!');
+                    return;
+                }
+                
+                // Simulate form submission
+                const messages = {
+                    'anak': `Terima kasih ${name}! Kami tunggu kedatanganmu di pesta Kevin dengan kostem superhero/princess!`,
+                    'remaja': `Yes ${name}! Kamu tercatat sebagai guest di Rachel's 17th Birthday Bash! Jangan lupa bawa vibe aesthetic terbaikmu!`,
+                    'dewasa': `Terima kasih ${name} atas konfirmasi kehadiran. Kami tunggu kehadiran Anda dalam acara dinner gathering.`,
+                    'kejutan': `Konfirmasi rahasia diterima ${name}! Ingat, ini RAHASIA! Jangan beri tahu Sinta tentang pesta kejutan ini!`
+                };
+                
+                alert(messages[currentCategory]);
+                rsvpForm.style.display = 'none';
+                
+                // Reset form
+                document.getElementById('guestName').value = '';
+                document.getElementById('guestEmail').value = '';
+                document.getElementById('guestPhone').value = '';
+                document.getElementById('guestCount').value = '1';
+                document.getElementById('guestMessage').value = '';
+                
+                // Create confetti
+                createConfetti();
+            });
+        }
+        
+        // ==================== GIFT IDEAS ====================
+        function setupGiftIdeas() {
+            showGiftIdeas.addEventListener('click', () => {
+                const giftIdeas = {
+                    'anak': [
+                        "Lego set (usia 5-12 tahun)",
+                        "Action figure superhero favorit",
+                        "Sepeda atau scooter",
+                        "Board game edukatif",
+                        "Buku cerita bergambar",
+                        "Alat menggambar atau mewarnai",
+                        "Mainan remote control",
+                        "Kostum superhero/princess"
+                    ],
+                    'remaja': [
+                        "Headphone atau earphone wireless",
+                        "Gift card Spotify/Apple Music",
+                        "Merchandise band atau artis favorit",
+                        "Buku novel bestseller",
+                        "Perawatan skincare",
+                        "Voucher game (Steam/PSN/Xbox)",
+                        "Poster atau decor kamar aesthetic",
+                        "Power bank stylish"
+                    ],
+                    'dewasa': [
+                        "Bottle of fine wine",
+                        "Gourmet food basket",
+                        "Personalized items (mug, journal)",
+                        "Books or magazine subscription",
+                        "Spa or massage voucher",
+                        "Kitchen gadget high-quality",
+                        "Plant or flowers arrangement",
+                        "Experience gift (cooking class, wine tasting)"
+                    ],
+                    'kejutan': [
+                        "Photo album berisi kenangan",
+                        "Personalized jewelry",
+                        "Experience gift (weekend getaway)",
+                        "Subscription box sesuai hobi",
+                        "Handwritten letter dari semua tamu",
+                        "Karya seni custom",
+                        "Collectible item yang diinginkan",
+                        "Donasi atas namanya"
+                    ]
+                };
+                
+                const ideas = giftIdeas[currentCategory];
+                const ideaList = ideas.map(idea => `• ${idea}`).join('\n');
+                
+                alert(`🎁 Ide Hadiah untuk ${currentCategory.toUpperCase()}:\n\n${ideaList}\n\n*Catatan: Hadiah tidak wajib, kehadiran Anda lebih berarti!`);
+            });
+        }
+        
+        // ==================== SHARING FUNCTIONALITY ====================
+        function setupSharing() {
+            document.querySelectorAll('.share-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const eventTitles = {
+                        'anak': 'Pesta Ulang Tahun Kevin - Tema Superhero & Princess',
+                        'remaja': "Rachel's 17th Birthday Bash - Aesthetic Vibes Only",
+                        'dewasa': "Andi's 40th Birthday Dinner - An Elegant Evening",
+                        'kejutan': 'Surprise Party untuk Sinta (RAHASIA)'
+                    };
+                    
+                    const eventTitle = eventTitles[currentCategory];
+                    const eventDate = currentCategory === 'anak' ? '15 Juni 2024' : 
+                                     currentCategory === 'remaja' ? '21 Juni 2024' :
+                                     currentCategory === 'dewasa' ? '22 Juni 2024' : '23 Juni 2024';
+                    
+                    const shareText = `Saya diundang ke ${eventTitle} pada ${eventDate}. Kunjungi website undangan untuk info lengkap!`;
+                    
+                    if (navigator.share) {
+                        navigator.share({
+                            title: eventTitle,
+                            text: shareText,
+                            url: window.location.href
+                        });
+                    } else {
+                        // Fallback: copy to clipboard
+                        navigator.clipboard.writeText(shareText + '\n' + window.location.href)
+                            .then(() => alert('Tautan undangan telah disalin ke clipboard!'))
+                            .catch(() => prompt('Salin teks berikut untuk membagikan:', shareText + '\n' + window.location.href));
+                    }
+                });
+            });
+        }
+        
+        // ==================== INITIALIZATION ====================
+        function init() {
+            createFloatingElements();
+            setupMusicPlayer();
+            setupSurpriseFeatures();
+            setupRSVPForm();
+            setupGiftIdeas();
+            setupSharing();
+            
+            // Category switching
+            categoryCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    switchCategory(card.dataset.category);
+                });
+            });
+            
+            // Map buttons
+            document.querySelectorAll('.map-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const locations = {
+                        'anak': 'Rumah Kevin, Jl. Bahagia No. 123, Kota Senang',
+                        'remaja': 'Rooftop Cafe, Jl. Trendy No. 456',
+                        'dewasa': 'Restoran Elegant, Jl. Tenang No. 789',
+                        'kejutan': 'Secret Garden Cafe, Jl. Kejutan No. 999'
+                    };
+                    
+                    const address = locations[currentCategory];
+                    const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+                    
+                    if (confirm(`Buka peta ke: ${address}?`)) {
+                        window.open(mapUrl, '_blank');
+                    }
+                });
+            });
+            
+            // Start countdown timer
+            updateCountdown();
+            const countdownTimer = setInterval(updateCountdown, 1000);
+            
+            // Add some confetti on load
+            setTimeout(createConfetti, 1000);
+        }
+        
+        // ==================== START EVERYTHING ====================
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
